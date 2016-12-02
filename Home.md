@@ -11,6 +11,8 @@ The origin listener should support DBus auto activation. DBus service file has t
 ## What is busactd doing? 
 busactd subscribe DBus signal instead of originally who want to subscribe the signal. it a kind of DBus subscribing proxy service. And if the signal was emitted by some process, then busactd sends again same signal(actually not same. busactd adds destination field to message.) to registered listener (who interests for the signal).
 
+----------
+
 # Config Files
 The config files name must ends with .conf
 The file name does not need to be the {BusName}.conf. But if BusName= option was not given in config file, busactd will get the busname from the file name.
@@ -35,7 +37,11 @@ BusName=org.system.listener
 Subscribe=path=/org/freedesktop/systemd1 interface=org.freedesktop.systemd1.Manager member=StartupFinished
 ```
 
+***
+
 # FAQ
 
 Q: If a listener registers config file and the listener is running, are the signals emitted to the listener? One is origin and the other is by busactd.
+
 A: No, busactd checks the listener's busname. If listener's busname is on active, busactd does not subscribe the signal. And if the listener's busname is going to inactive, busactd subscribes the signal again.
+
